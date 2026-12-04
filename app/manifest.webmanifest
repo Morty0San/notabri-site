@@ -1,0 +1,19 @@
+{
+  "name": "Notabri",
+  "short_name": "Notabri",
+  "description": "Vos notes, à l'abri.",
+  "lang": "fr",
+  "start_url": "/notabri-site/app/",
+  "scope": "/notabri-site/app/",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#19332b",
+  "icons": [
+    {
+      "src": "/notabri-site/app/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

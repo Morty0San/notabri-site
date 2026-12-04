@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notabri</title>
+<script>
+  // GitHub Pages ne connaît pas les pages internes de la version PC (/app/note/…) :
+  // on revient à l'accueil de l'app. Ailleurs, à la page de téléchargement.
+  var p = location.pathname;
+  var i = p.indexOf("/app/");
+  location.replace(i >= 0 ? p.slice(0, i + 5) : p.slice(0, p.indexOf("/", 1) + 1));
+</script>
+</head>
+<body><p><a href="./">Retour à Notabri</a></p></body>
+</html>

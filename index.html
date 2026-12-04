@@ -57,6 +57,8 @@
   ol.install li { padding: 6px 0; }
   ol.install li::marker { font-weight: 700; color: var(--accent); }
   .warn { background: var(--soft); color: var(--on-soft); border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 15px; }
+  .btn.alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .pc { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: start; }
   code.hash { display: block; overflow-wrap: anywhere; font-size: 13px; background: var(--cream); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--fg); }
 </style>
 </head>
@@ -73,10 +75,11 @@
         <h1>Vos notes, à l'abri.</h1>
         <p class="lead">Notes, listes et rappels qui sonnent, sur votre téléphone. Tout est gratuit, sans compte et sans publicité.</p>
         <a class="btn" href="#telecharger">Télécharger pour Android</a>
-        <p class="note">Gratuit, sans compte. Android seulement pour l'instant.</p>
+        <a class="btn alt" href="#pc">Sur PC</a>
+        <p class="note">Gratuit, sans compte. Sur Android, et sur PC dans le navigateur.</p>
       </div>
       <video class="demo" src="notabri-demo.mp4" poster="notabri-demo.jpg" autoplay muted loop playsinline preload="metadata"
-        aria-label="Démonstration de Notabri en 30 secondes : écrire une note, la mettre en forme, choisir une couleur et une étiquette, ajouter un rappel, passer en mode sombre"></video>
+        aria-label="Démonstration de Notabri : écrire une note, la mettre en forme, choisir une couleur et une étiquette, ajouter un rappel, joindre des photos, un mémo vocal et un dessin, passer en mode sombre"></video>
     </div>
 
     <section aria-labelledby="pb">
@@ -126,7 +129,7 @@
         <div class="card">
           <a class="btn" href="Notabri.apk" download>Télécharger l'APK</a>
           <ul class="facts">
-            <li>Version <span id="apk-version">1.0.0</span>, du <span id="apk-date">1 décembre 2026</span></li>
+            <li>Version <span id="apk-version">1.0.0</span>, du <span id="apk-date">4 décembre 2026</span></li>
             <li>Fichier de <span id="apk-size">62 Mo</span></li>
             <li>Pour <span id="apk-android">Android 7 ou plus récent</span>, téléphones 64 bits (presque tous ceux vendus depuis 2017)</li>
           </ul>
@@ -145,6 +148,30 @@
       </div>
     </section>
 
+    <section id="pc" aria-labelledby="pc-titre">
+      <h2 id="pc-titre">Notabri sur PC</h2>
+      <div class="pc">
+        <div class="card">
+          <a class="btn" href="app/">Ouvrir Notabri sur PC</a>
+          <ul class="facts">
+            <li>Rien à télécharger : l'app s'ouvre dans Chrome ou Edge.</li>
+            <li>Vos notes restent sur cet ordinateur, dans le navigateur.</li>
+            <li>Se met à jour toute seule.</li>
+          </ul>
+          <p class="warn">Sur PC, Notabri garde l'essentiel : notes, listes, mise en forme, couleurs, étiquettes, recherche. Les photos, les dessins, les mémos vocaux, les PDF et les rappels qui sonnent restent sur téléphone. Les notes du PC et du téléphone ne se synchronisent pas.</p>
+        </div>
+        <div>
+          <h3>L'installer comme une application</h3>
+          <ol class="install">
+            <li>Ouvrez Notabri sur PC dans <strong>Chrome</strong> ou <strong>Edge</strong>.</li>
+            <li>Dans la barre d'adresse, cliquez sur l'icône <strong>Installer</strong> (un écran avec une flèche), ou passez par le menu <strong>⋮</strong> puis <strong>Installer Notabri</strong>.</li>
+            <li>Notabri s'ouvre dans sa propre fenêtre et apparaît dans le menu Démarrer, comme les autres programmes.</li>
+          </ol>
+          <p class="muted" style="margin-top:16px">N'effacez pas les données du site dans le navigateur : vos notes du PC y sont gardées.</p>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <details><summary>C'est vraiment gratuit ? Où est le piège ?</summary><p>Aucun piège : l'app n'a ni serveur à payer, ni pub, ni données à vendre. Si un jour une fonction coûteuse arrive, comme la synchronisation entre appareils, elle sera facultative, et rien de ce qui existe aujourd'hui ne deviendra payant.</p></details>
@@ -153,7 +180,7 @@
       <details><summary>Puis-je récupérer mes notes d'une autre app ?</summary><p>Pas encore d'import depuis d'autres apps. Vous pouvez partager une note vers Notabri depuis une autre app : elle devient une nouvelle note.</p></details>
       <details><summary>Pourquoi pas sur Google Play ?</summary><p>Ça viendra. En attendant, le fichier ici est la même app, signée par Notabri : chaque nouvelle version s'installe par-dessus l'ancienne.</p></details>
       <details><summary>Comment mettre à jour ?</summary><p>Téléchargez la nouvelle version sur cette page et installez-la par-dessus : vos notes sont gardées. Par précaution, faites une sauvegarde avant (Réglages, Sauvegarde).</p></details>
-      <details><summary>Comment vérifier que le fichier n'a pas été modifié ?</summary><p>Son empreinte SHA-256 doit être exactement celle-ci :</p><code class="hash" id="apk-sha256">e9f10532d38f215f5c7ec8b409b0362c38716ac5da5f691fc1bfacbe6e8aaa73</code></details>
+      <details><summary>Comment vérifier que le fichier n'a pas été modifié ?</summary><p>Son empreinte SHA-256 doit être exactement celle-ci :</p><code class="hash" id="apk-sha256">868a2a096eac3d438c812ae323f0d1e2a0e8f674db35308a58dc3eaf592ae647</code></details>
       <details><summary>Et sur iPhone ?</summary><p>Pas encore : un iPhone n'installe pas d'APK. Une version iPhone viendra plus tard.</p></details>
       <details><summary>Mes rappels ne sonnent pas.</summary><p>L'aide de l'app explique les autorisations et les réglages de batterie à vérifier.</p></details>
     </section>
