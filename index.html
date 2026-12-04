@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notabri : vos notes, à l'abri</title>
+<meta name="description" content="Notes, listes et rappels qui sonnent, sur votre téléphone Android. Gratuit, sans compte et sans publicité : téléchargez l'APK.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #fbfaf6; --surface: #ffffff; --fg: #18211e; --muted: #55605c; --rule: #e3e0d6;
+    --accent: #1c6b57; --on-accent: #ffffff; --soft: #e1f1eb; --on-soft: #114a3c; --cream: #f4efe4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1412; --surface: #17201d; --fg: #eef4f2; --muted: #a9bab4; --rule: #2a3632;
+      --accent: #6fd3b4; --on-accent: #0f1412; --soft: #163a31; --on-soft: #c9f0e3; --cream: #17201d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { display: flex; align-items: center; gap: 12px; padding: 20px 0; font-weight: 700; font-size: 20px; }
+  header.top svg { width: 36px; height: 36px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(40px, 7vw, 64px); }
+  h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 20px; }
+  h3 { font-size: 21px; margin-bottom: 6px; }
+  p { margin: 0; }
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; padding: 40px 0 72px; }
+  .hero p.lead { font-size: 20px; color: var(--muted); margin: 18px 0 28px; max-width: 34ch; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+  .btn[aria-disabled="true"] { cursor: default; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .demo { display: block; aspect-ratio: 720 / 1520; max-width: 300px; width: 100%; margin: 0 auto; border-radius: 28px; background: var(--cream); box-shadow: 0 18px 50px rgba(24, 33, 30, 0.18); }
+  section { padding: 64px 0; border-top: 1px solid var(--rule); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; }
+  .card p, .muted { color: var(--muted); }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; }
+  ol.steps li::before { content: counter(s); display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: var(--soft); color: var(--on-soft); font-weight: 700; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .price { max-width: 420px; }
+  .price .amount { font-family: Georgia, serif; font-size: 48px; font-weight: 700; color: var(--accent); }
+  .price ul { padding-left: 1.1em; margin: 16px 0 0; }
+  details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  details p { color: var(--muted); margin-top: 8px; }
+  .final { text-align: center; }
+  .final h2 { margin-bottom: 24px; }
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 15px; color: var(--muted); display: flex; gap: 20px; flex-wrap: wrap; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start; }
+  .dl .btn { font-size: 18px; min-height: 56px; }
+  .facts { list-style: none; padding: 0; margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+  .facts li { padding: 2px 0; }
+  ol.install { padding-left: 1.3em; margin: 0; }
+  ol.install li { padding: 6px 0; }
+  ol.install li::marker { font-weight: 700; color: var(--accent); }
+  .warn { background: var(--soft); color: var(--on-soft); border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 15px; }
+  code.hash { display: block; overflow-wrap: anywhere; font-size: 13px; background: var(--cream); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#1c6b57"/><path d="M312 444 L512 266 L712 444 L712 684 L616 780 L312 780 Z" fill="#f4efe4" stroke="#f4efe4" stroke-width="40" stroke-linejoin="round"/><path d="M712 684 L616 684 L616 780 Z" fill="#cfc4ab" stroke="#cfc4ab" stroke-width="40" stroke-linejoin="round"/><path d="M398 548 H626 M398 634 H540" stroke="#1c6b57" stroke-width="44" stroke-linecap="round" fill="none"/></svg>
+    Notabri
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Vos notes, à l'abri.</h1>
+        <p class="lead">Notes, listes et rappels qui sonnent, sur votre téléphone. Tout est gratuit, sans compte et sans publicité.</p>
+        <a class="btn" href="#telecharger">Télécharger pour Android</a>
+        <p class="note">Gratuit, sans compte. Android seulement pour l'instant.</p>
+      </div>
+      <video class="demo" src="notabri-demo.mp4" poster="notabri-demo.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Démonstration de Notabri en 30 secondes : écrire une note, la mettre en forme, choisir une couleur et une étiquette, ajouter un rappel, passer en mode sombre"></video>
+    </div>
+
+    <section aria-labelledby="pb">
+      <h2 id="pb">Deux choses qu'on ne devrait plus subir</h2>
+      <div class="grid">
+        <div class="card"><h3>Payer pour l'essentiel</h3><p>On installe une app de notes gratuite, puis le mode sombre, annuler ou la synchronisation deviennent payants, parfois par abonnement.</p></div>
+        <div class="card"><h3>Tout perdre d'un coup</h3><p>Un changement de téléphone ou une mise à jour, et des années de notes disparaissent.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">Comment ça marche</h2>
+      <ol class="steps grid">
+        <li><h3>Écrivez</h3><p class="muted">Une note, une liste de courses, une photo, un PDF.</p></li>
+        <li><h3>Rappelez-vous</h3><p class="muted">Un rappel qui sonne à l'heure, retrouvé dans le calendrier.</p></li>
+        <li><h3>Dormez tranquille</h3><p class="muted">La sauvegarde se fait toute seule, et une sauvegarde exportée suit votre téléphone suivant.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="feat">
+      <h2 id="feat">Ce qui change</h2>
+      <div class="grid">
+        <div class="card"><h3>Tout est gratuit</h3><p>Mode sombre, annuler et refaire, thèmes, export PDF, dessin et mémos vocaux, dès le premier jour.</p></div>
+        <div class="card"><h3>Sauvegarde automatique</h3><p>Et une corbeille de 30 jours. Une restauration garde toujours une copie de l'état d'avant.</p></div>
+        <div class="card"><h3>Des rappels qui sonnent</h3><p>Alarmes à l'heure près, 3 sonneries, et une aide pour les réglages de batterie.</p></div>
+        <div class="card"><h3>Changer de téléphone</h3><p>Exportez vers Drive ou par e-mail, importez sur le nouveau : notes, pièces jointes et rappels suivent.</p></div>
+        <div class="card"><h3>Sans compte, sans pub</h3><p>Pas d'inscription, pas de régie publicitaire, pas d'outil de mesure d'audience.</p></div>
+        <div class="card"><h3>Et l'essentiel</h3><p>Listes à cocher, 12 couleurs, onglets, calendrier, verrou par code ou empreinte, partage.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="prix">
+      <h2 id="prix">Prix</h2>
+      <div class="card price">
+        <p class="amount">Gratuit</p>
+        <ul>
+          <li>Toutes les fonctions incluses</li>
+          <li>Pas d'achat dans l'app, pas d'abonnement</li>
+          <li>Pas de publicité</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="telecharger" aria-labelledby="dl">
+      <h2 id="dl">Télécharger Notabri</h2>
+      <div class="dl">
+        <div class="card">
+          <a class="btn" href="Notabri.apk" download>Télécharger l'APK</a>
+          <ul class="facts">
+            <li>Version <span id="apk-version">1.0.0</span>, du <span id="apk-date">1 décembre 2026</span></li>
+            <li>Fichier de <span id="apk-size">62 Mo</span></li>
+            <li>Pour <span id="apk-android">Android 7 ou plus récent</span>, téléphones 64 bits (presque tous ceux vendus depuis 2017)</li>
+          </ul>
+          <p class="warn">Notabri n'est pas encore sur Google Play : on l'installe à partir de ce fichier. Android affiche donc des avertissements, c'est normal pour toute app installée hors du Play Store.</p>
+        </div>
+        <div>
+          <h3>Installer en 4 étapes</h3>
+          <ol class="install">
+            <li>Touchez <strong>Télécharger l'APK</strong> depuis votre téléphone Android, et attendez la fin du téléchargement.</li>
+            <li>Ouvrez le fichier <strong>Notabri.apk</strong> (dans la notification ou dans l'app Fichiers, dossier Téléchargements).</li>
+            <li>Si Android bloque l'installation, touchez <strong>Paramètres</strong> et activez <strong>Autoriser cette source</strong> pour votre navigateur, puis revenez en arrière.</li>
+            <li>Touchez <strong>Installer</strong>. Si Play Protect affiche une alerte, choisissez <strong>Plus de détails</strong> puis <strong>Installer quand même</strong>.</li>
+          </ol>
+          <p class="muted" style="margin-top:16px">Une fois Notabri installée, vous pouvez désactiver « Autoriser cette source » : l'app reste installée.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <details><summary>C'est vraiment gratuit ? Où est le piège ?</summary><p>Aucun piège : l'app n'a ni serveur à payer, ni pub, ni données à vendre. Si un jour une fonction coûteuse arrive, comme la synchronisation entre appareils, elle sera facultative, et rien de ce qui existe aujourd'hui ne deviendra payant.</p></details>
+      <details><summary>Où sont mes notes ?</summary><p>Sur votre téléphone, dans l'app. Elles ne partent nulle part sans que vous le demandiez.</p></details>
+      <details><summary>Et si je perds mon téléphone ?</summary><p>La sauvegarde automatique reste dans le téléphone. Exportez-en une de temps en temps vers Drive ou par e-mail pour l'avoir ailleurs.</p></details>
+      <details><summary>Puis-je récupérer mes notes d'une autre app ?</summary><p>Pas encore d'import depuis d'autres apps. Vous pouvez partager une note vers Notabri depuis une autre app : elle devient une nouvelle note.</p></details>
+      <details><summary>Pourquoi pas sur Google Play ?</summary><p>Ça viendra. En attendant, le fichier ici est la même app, signée par Notabri : chaque nouvelle version s'installe par-dessus l'ancienne.</p></details>
+      <details><summary>Comment mettre à jour ?</summary><p>Téléchargez la nouvelle version sur cette page et installez-la par-dessus : vos notes sont gardées. Par précaution, faites une sauvegarde avant (Réglages, Sauvegarde).</p></details>
+      <details><summary>Comment vérifier que le fichier n'a pas été modifié ?</summary><p>Son empreinte SHA-256 doit être exactement celle-ci :</p><code class="hash" id="apk-sha256">e9f10532d38f215f5c7ec8b409b0362c38716ac5da5f691fc1bfacbe6e8aaa73</code></details>
+      <details><summary>Et sur iPhone ?</summary><p>Pas encore : un iPhone n'installe pas d'APK. Une version iPhone viendra plus tard.</p></details>
+      <details><summary>Mes rappels ne sonnent pas.</summary><p>L'aide de l'app explique les autorisations et les réglages de batterie à vérifier.</p></details>
+    </section>
+
+    <section class="final" aria-labelledby="end">
+      <h2 id="end">Vos notes méritent un abri.</h2>
+      <a class="btn" href="#telecharger">Télécharger pour Android</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>Notabri</span>
+    <a href="confidentialite.html">Confidentialité</a>
+    <span>Contact : <a href="mailto:mohamedizdineoff@gmail.com">mohamedizdineoff@gmail.com</a></span>
+  </footer>
+</div>
+<script>
+  // Mouvement réduit demandé : la vidéo reste sur son image fixe.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const v = document.querySelector("video.demo");
+    v.removeAttribute("autoplay");
+    v.pause();
+    v.controls = true;
+  }
+</script>
+</body>
+</html>
