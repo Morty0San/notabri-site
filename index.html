@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notabri : vos notes, à l'abri</title>
-<meta name="description" content="Notes, listes et rappels qui sonnent, sur votre téléphone Android. Gratuit, sans compte et sans publicité : téléchargez l'APK.">
+<meta name="description" content="Notes, listes et rappels qui sonnent, sur votre téléphone Android, et aussi sur iPhone et PC. Gratuit, sans compte et sans publicité.">
 <link rel="icon" href="favicon.png">
 <style>
   :root {
@@ -74,9 +74,10 @@
       <div>
         <h1>Vos notes, à l'abri.</h1>
         <p class="lead">Notes, listes et rappels qui sonnent, sur votre téléphone. Tout est gratuit, sans compte et sans publicité.</p>
-        <a class="btn" href="#telecharger">Télécharger pour Android</a>
+        <a class="btn" id="hero-main" href="#telecharger">Télécharger pour Android</a>
+        <a class="btn alt" id="hero-iphone" href="#iphone">Sur iPhone</a>
         <a class="btn alt" href="#pc">Sur PC</a>
-        <p class="note">Gratuit, sans compte. Sur Android, et sur PC dans le navigateur.</p>
+        <p class="note">Gratuit, sans compte. Sur Android, et sur iPhone et PC depuis le navigateur.</p>
       </div>
       <video class="demo" src="notabri-demo.mp4" poster="notabri-demo.jpg" autoplay muted loop playsinline preload="metadata"
         aria-label="Démonstration de Notabri : écrire une note, la mettre en forme, choisir une couleur et une étiquette, ajouter un rappel, joindre des photos, un mémo vocal et un dessin, passer en mode sombre"></video>
@@ -158,7 +159,7 @@
             <li>Vos notes restent sur cet ordinateur, dans le navigateur.</li>
             <li>Se met à jour toute seule.</li>
           </ul>
-          <p class="warn">Sur PC, Notabri garde l'essentiel : notes, listes, mise en forme, couleurs, étiquettes, recherche. Les photos, les dessins, les mémos vocaux, les PDF et les rappels qui sonnent restent sur téléphone. Les notes du PC et du téléphone ne se synchronisent pas.</p>
+          <p class="warn">Sur PC, Notabri a presque tout : notes, listes, mise en forme, photos, dessins, mémos vocaux, PDF, verrou par code, sauvegardes. Les rappels qui sonnent restent sur le téléphone Android. Les notes du PC et du téléphone ne se synchronisent pas.</p>
         </div>
         <div>
           <h3>L'installer comme une application</h3>
@@ -172,6 +173,31 @@
       </div>
     </section>
 
+    <section id="iphone" aria-labelledby="iphone-titre">
+      <h2 id="iphone-titre">Notabri sur iPhone</h2>
+      <div class="pc">
+        <div class="card">
+          <a class="btn" href="app/">Ouvrir Notabri sur iPhone</a>
+          <ul class="facts">
+            <li>Rien à télécharger depuis l'App Store : l'app s'ajoute à l'écran d'accueil depuis Safari.</li>
+            <li>Vos notes restent sur l'iPhone, même sans connexion.</li>
+            <li>Se met à jour toute seule.</li>
+          </ul>
+          <p class="warn">Sur iPhone, Notabri a presque tout : notes, listes, mise en forme, photos, dessins, mémos vocaux, PDF, verrou par code, sauvegardes. Les rappels sont gardés et visibles dans le calendrier, mais ne sonnent pas : iOS ne le permet pas à une app ajoutée depuis Safari. Face ID n'est pas disponible, le code fonctionne.</p>
+        </div>
+        <div>
+          <h3>L'ajouter à l'écran d'accueil</h3>
+          <ol class="install">
+            <li>Sur l'iPhone, ouvrez cette page dans <strong>Safari</strong>, puis touchez <strong>Ouvrir Notabri sur iPhone</strong>.</li>
+            <li>Touchez le bouton <strong>Partager</strong> (un carré avec une flèche vers le haut), en bas de l'écran.</li>
+            <li>Faites défiler et touchez <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</li>
+            <li>Ouvrez Notabri depuis sa nouvelle icône : l'app s'affiche en plein écran, comme les autres.</li>
+          </ol>
+          <p class="muted" style="margin-top:16px">Écrivez vos notes dans l'app de l'écran d'accueil, pas dans un onglet Safari : iOS les range à part. Supprimer l'icône efface les notes, alors exportez une sauvegarde avant (Réglages, Sauvegarde).</p>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <details><summary>C'est vraiment gratuit ? Où est le piège ?</summary><p>Aucun piège : l'app n'a ni serveur à payer, ni pub, ni données à vendre. Si un jour une fonction coûteuse arrive, comme la synchronisation entre appareils, elle sera facultative, et rien de ce qui existe aujourd'hui ne deviendra payant.</p></details>
@@ -181,7 +207,7 @@
       <details><summary>Pourquoi pas sur Google Play ?</summary><p>Ça viendra. En attendant, le fichier ici est la même app, signée par Notabri : chaque nouvelle version s'installe par-dessus l'ancienne.</p></details>
       <details><summary>Comment mettre à jour ?</summary><p>Téléchargez la nouvelle version sur cette page et installez-la par-dessus : vos notes sont gardées. Par précaution, faites une sauvegarde avant (Réglages, Sauvegarde).</p></details>
       <details><summary>Comment vérifier que le fichier n'a pas été modifié ?</summary><p>Son empreinte SHA-256 doit être exactement celle-ci :</p><code class="hash" id="apk-sha256">868a2a096eac3d438c812ae323f0d1e2a0e8f674db35308a58dc3eaf592ae647</code></details>
-      <details><summary>Et sur iPhone ?</summary><p>Pas encore : un iPhone n'installe pas d'APK. Une version iPhone viendra plus tard.</p></details>
+      <details><summary>Et sur iPhone ?</summary><p>Oui, depuis Safari : Notabri s'ajoute à l'écran d'accueil (voir <a href="#iphone">Notabri sur iPhone</a>). Tout y est sauf les rappels qui sonnent, qu'iOS réserve aux apps de l'App Store.</p></details>
       <details><summary>Mes rappels ne sonnent pas.</summary><p>L'aide de l'app explique les autorisations et les réglages de batterie à vérifier.</p></details>
     </section>
 
@@ -198,6 +224,14 @@
   </footer>
 </div>
 <script>
+  // Sur iPhone et iPad, le bouton principal mène à la version iPhone.
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) {
+    const main = document.getElementById("hero-main");
+    main.href = "#iphone";
+    main.textContent = "Installer sur iPhone";
+    document.getElementById("hero-iphone").remove();
+  }
   // Mouvement réduit demandé : la vidéo reste sur son image fixe.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const v = document.querySelector("video.demo");
